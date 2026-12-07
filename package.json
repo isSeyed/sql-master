@@ -1,0 +1,22 @@
+{
+  "name": "sql-master",
+  "version": "1.0.0",
+  "description": "یک وب‌اپلیکیشن موبایل‌محور (PWA) برای تمرین روزانه و عملی SQL، طراحی‌شده بر اساس دوره جامع MySQL و قابل انتشار روی GitHub Pages.",
+  "type": "module",
+  "scripts": {
+    "dev": "python3 -m http.server 8080",
+    "test": "node scripts/test-curriculum.mjs"
+  },
+  "keywords": [
+    "sql",
+    "mysql",
+    "sqlite",
+    "pwa",
+    "persian",
+    "learning"
+  ],
+  "license": "ISC",
+  "devDependencies": {
+    "sql.js": "^1.13.0"
+  }
+}

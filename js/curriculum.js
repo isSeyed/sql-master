@@ -1,0 +1,1207 @@
+// SQL Master — Complete 42-Lesson Curriculum (Sabzlearn MySQL) + Hands-On Drills & Boss Challenges
+
+export const PHASES = [
+  {
+    id: 1,
+    title: 'فاز ۱: پایه‌ها و ساخت ساختار دیتابیس',
+    subtitle: 'جلسات ۱ تا ۸ — هفته ۱',
+    badge: 'هفته ۱',
+    accent: '#38bdf8'
+  },
+  {
+    id: 2,
+    title: 'فاز ۲: CRUD، جستجو و صفحه‌بندی',
+    subtitle: 'جلسات ۹ تا ۱۹ — هفته ۱',
+    badge: 'هفته ۱',
+    accent: '#10b981'
+  },
+  {
+    id: 3,
+    title: 'فاز ۳: ابزارها، طراحی و مباحث میانی',
+    subtitle: 'جلسات ۲۰ تا ۲۴ — هفته ۲',
+    badge: 'هفته ۲',
+    accent: '#a78bfa'
+  },
+  {
+    id: 4,
+    title: 'فاز ۴: قلب SQL — روابط، گزارش‌گیری و ایندکس',
+    subtitle: 'جلسات ۲۵ تا ۳۷ — هفته ۲',
+    badge: 'هفته ۲',
+    accent: '#f59e0b'
+  },
+  {
+    id: 5,
+    title: 'فاز ۵: اتصال MySQL به Node.js',
+    subtitle: 'جلسات ۳۸ تا ۴۲ — هفته ۳',
+    badge: 'هفته ۳',
+    accent: '#f43f5e'
+  },
+  {
+    id: 6,
+    title: 'فاز ۶: چالش‌های واقعی فروشگاه (Boss Level)',
+    subtitle: 'تمرین‌های ترکیبی دنیای واقعی — هفته ۳ و ۴',
+    badge: 'هفته ۳–۴',
+    accent: '#eab308'
+  }
+];
+
+export const LESSONS = [
+  // Phase 1 (1..8)
+  { id: 1, phase: 1, title: 'جلسه معرفی - Sql Vs NoSql', url: 'https://sabzlearn.ir/course/node-ex/lesson/3673/' },
+  { id: 2, phase: 1, title: 'Mysql Vs MongoDB', url: 'https://sabzlearn.ir/course/node-ex/lesson/3674/' },
+  { id: 3, phase: 1, title: 'نصب و راه اندازی Mysql', url: 'https://sabzlearn.ir/course/node-ex/lesson/3675/' },
+  { id: 4, phase: 1, title: 'کوئری های ایجاد DB و Table', url: 'https://sabzlearn.ir/course/node-ex/lesson/3676/' },
+  { id: 5, phase: 1, title: 'کوئری های حذف DB و Table', url: 'https://sabzlearn.ir/course/node-ex/lesson/3677/' },
+  { id: 6, phase: 1, title: 'آشنایی با Charset و Collate', url: 'https://sabzlearn.ir/course/node-ex/lesson/3678/' },
+  { id: 7, phase: 1, title: 'آشنایی با DataType های Mysql', url: 'https://sabzlearn.ir/course/node-ex/lesson/3679/' },
+  { id: 8, phase: 1, title: 'کوئری Alter Table', url: 'https://sabzlearn.ir/course/node-ex/lesson/3680/' },
+  // Phase 2 (9..19)
+  { id: 9, phase: 2, title: 'ذخیره سازی دیتا با کوئری Insert', url: 'https://sabzlearn.ir/course/node-ex/lesson/3681/' },
+  { id: 10, phase: 2, title: 'حالت های مختلف کوئری Select - پارت 1', url: 'https://sabzlearn.ir/course/node-ex/lesson/3682/' },
+  { id: 11, phase: 2, title: 'حالت های مختلف کوئری Select - پارت 2', url: 'https://sabzlearn.ir/course/node-ex/lesson/3683/' },
+  { id: 12, phase: 2, title: 'حالت های مختلف کوئری Select - پارت 3', url: 'https://sabzlearn.ir/course/node-ex/lesson/3684/' },
+  { id: 13, phase: 2, title: 'چالش های کوئری Select', url: 'https://sabzlearn.ir/course/node-ex/lesson/3685/' },
+  { id: 14, phase: 2, title: 'سرچ در دیتابیس با کوئری LIKE', url: 'https://sabzlearn.ir/course/node-ex/lesson/3686/' },
+  { id: 15, phase: 2, title: 'ویرایش دیتا با کوئری Update', url: 'https://sabzlearn.ir/course/node-ex/lesson/3687/' },
+  { id: 16, phase: 2, title: 'حذف دیتا با کوئری Delete', url: 'https://sabzlearn.ir/course/node-ex/lesson/3688/' },
+  { id: 17, phase: 2, title: 'کوئری Truncate Table', url: 'https://sabzlearn.ir/course/node-ex/lesson/3689/' },
+  { id: 18, phase: 2, title: 'آشنایی با تایپ SET', url: 'https://sabzlearn.ir/course/node-ex/lesson/3690/' },
+  { id: 19, phase: 2, title: 'پیاده سازی Pagination با Limit و Offset', url: 'https://sabzlearn.ir/course/node-ex/lesson/3691/' },
+  // Phase 3 (20..24)
+  { id: 20, phase: 3, title: 'کار با GUI', url: 'https://sabzlearn.ir/course/node-ex/lesson/3692/' },
+  { id: 21, phase: 3, title: 'ست کردن Trigger روی Table', url: 'https://sabzlearn.ir/course/node-ex/lesson/3693/' },
+  { id: 22, phase: 3, title: 'کوئری های Union و Intersect', url: 'https://sabzlearn.ir/course/node-ex/lesson/3694/' },
+  { id: 23, phase: 3, title: 'نکات کنکوری در طراحی دیتابیس', url: 'https://sabzlearn.ir/course/node-ex/lesson/3695/' },
+  { id: 24, phase: 3, title: 'اکسپورت / ایمپورت دیتابیس در Mysql', url: 'https://sabzlearn.ir/course/node-ex/lesson/3696/' },
+  // Phase 4 (25..37)
+  { id: 25, phase: 4, title: 'آشنایی با Foreign Key', url: 'https://sabzlearn.ir/course/node-ex/lesson/3697/' },
+  { id: 26, phase: 4, title: 'پیاده سازی دیتابیس فروشگاه - تمرین', url: 'https://sabzlearn.ir/course/node-ex/lesson/3698/' },
+  { id: 27, phase: 4, title: 'پیاده سازی Relation با کوئری JOIN', url: 'https://sabzlearn.ir/course/node-ex/lesson/3699/' },
+  { id: 28, phase: 4, title: 'JOIN های نوع Left و Right', url: 'https://sabzlearn.ir/course/node-ex/lesson/3700/' },
+  { id: 29, phase: 4, title: 'آشنایی با توابع Mysql', url: 'https://sabzlearn.ir/course/node-ex/lesson/3701/' },
+  { id: 30, phase: 4, title: 'مدیریت Foreign Key با Constraint', url: 'https://sabzlearn.ir/course/node-ex/lesson/3702/' },
+  { id: 31, phase: 4, title: 'تعیین Constraint روی Columnها', url: 'https://sabzlearn.ir/course/node-ex/lesson/3703/' },
+  { id: 32, phase: 4, title: 'IN و Between در کوئری های Mysql', url: 'https://sabzlearn.ir/course/node-ex/lesson/3704/' },
+  { id: 33, phase: 4, title: 'کوئری Group By', url: 'https://sabzlearn.ir/course/node-ex/lesson/3705/' },
+  { id: 34, phase: 4, title: 'استفاده از Having در Group By', url: 'https://sabzlearn.ir/course/node-ex/lesson/3706/' },
+  { id: 35, phase: 4, title: 'متد های IFNULL و Coalesce', url: 'https://sabzlearn.ir/course/node-ex/lesson/3707/' },
+  { id: 36, phase: 4, title: 'استفاده از Regex در کوئری', url: 'https://sabzlearn.ir/course/node-ex/lesson/3708/' },
+  { id: 37, phase: 4, title: 'آشنایی با بحث مهم INDEXها', url: 'https://sabzlearn.ir/course/node-ex/lesson/3709/' },
+  // Phase 5 (38..42)
+  { id: 38, phase: 5, title: 'اتصال با Mysql از طریق Node.js', url: 'https://sabzlearn.ir/course/node-ex/lesson/3710/' },
+  { id: 39, phase: 5, title: 'پیاده سازی CRUD در Mysql از طریق Node.js - پارت 1', url: 'https://sabzlearn.ir/course/node-ex/lesson/3711/' },
+  { id: 40, phase: 5, title: 'پیاده سازی CRUD در Mysql از طریق Node.js - پارت 2', url: 'https://sabzlearn.ir/course/node-ex/lesson/3712/' },
+  { id: 41, phase: 5, title: 'استفاده از Promise از طریق پکیج Mysql2', url: 'https://sabzlearn.ir/course/node-ex/lesson/3713/' },
+  { id: 42, phase: 5, title: 'معرفی Folder Structure مناسب برای Node.js + Mysql', url: 'https://sabzlearn.ir/course/node-ex/lesson/3714/' },
+  // Phase 6 (Boss Challenges)
+  { id: 43, phase: 6, title: 'چالش‌های ترکیبی واقعی فروشگاه (هفته ۳ و ۴)', url: null }
+];
+
+export const EXERCISES = [
+  // ======================== PHASE 1 (Lessons 1–8) ========================
+  {
+    id: 'p1-l1-q1',
+    phase: 1,
+    lessonId: 1,
+    type: 'quiz',
+    title: 'تفاوت اصلی SQL و NoSQL',
+    prompt: 'کدام ویژگی به طور خاص معرف دیتابیس‌های رابطه‌ای (SQL) مثل MySQL است؟',
+    options: [
+      'ذخیره داده در جدول‌های ساختارمند با اسکیما ثابت، کلید خارجی (Relation) و پشتیبانی قوی از تراکنش‌های ACID',
+      'ذخیره داده بدون هیچ‌گونه ساختار و فقط به صورت فایل‌های JSON',
+      'عدم امکان ارتباط بین دو مجموعه داده مختلف',
+      'اجرا شدن فقط در مرورگر کاربر بدون نیاز به سرور'
+    ],
+    correctIndex: 0,
+    explanation: 'دیتابیس‌های SQL داده‌ها را در جدول‌ها (سطر و ستون) با ساختار مشخص و روابط کلید اصلی/خارجی نگه می‌دارند و برای سیستم‌های مالی و فروشگاهی که یکپارچگی داده حیاتی است بهترین انتخاب‌اند.',
+    xp: 15
+  },
+  {
+    id: 'p1-l2-q1',
+    phase: 1,
+    lessonId: 2,
+    type: 'quiz',
+    title: 'MySQL در برابر MongoDB',
+    prompt: 'برای یک سیستم فروشگاه اینترنتی با سفارش‌ها، پرداخت‌ها و موجودی انبار دقیق که روابط پیچیده و تراکنش مالی دارد، کدام گزینه انتخاب امن‌تر و استانداردتر است؟',
+    options: [
+      'MongoDB چون هیچ نیازی به بررسی صحت روابط ندارد',
+      'MySQL به خاطر روابط دقیق (JOIN / Foreign Key) و تراکنش‌های قابل اطمینان (ACID)',
+      'ذخیره در فایل متنی ساده روی سرور',
+      'هر دو دقیقاً یک ساختار جدولی یکسان دارند'
+    ],
+    correctIndex: 1,
+    explanation: 'در سیستم‌های مالی و فروشگاهی (Orders، Payments، Inventory)، وجود Foreign Key، Constraint و تراکنش ACID در MySQL جلوی ناسازگاری داده‌ها را می‌گیرد.',
+    xp: 15
+  },
+  {
+    id: 'p1-l3-q1',
+    phase: 1,
+    lessonId: 3,
+    type: 'quiz',
+    title: 'دستورات پایه محیط MySQL CLI',
+    prompt: 'پس از ورود به محیط خط فرمان MySQL، برای انتخاب دیتابیس `shop_db` جهت اجرای کوئری‌ها روی آن، کدام دستور را می‌زنیم؟',
+    codeSnippet: 'SHOW DATABASES;\n-- انتخاب دیتابیس shop_db:',
+    options: [
+      'OPEN DATABASE shop_db;',
+      'USE shop_db;',
+      'SELECT DATABASE shop_db;',
+      'CONNECT shop_db;'
+    ],
+    correctIndex: 1,
+    explanation: 'دستور `USE db_name;` دیتابیس فعال نشست فعلی در MySQL را انتخاب می‌کند و `SHOW TABLES;` لیست جدول‌های آن را نشان می‌دهد.',
+    xp: 15
+  },
+  {
+    id: 'p1-l4-sql1',
+    phase: 1,
+    lessonId: 4,
+    type: 'sql-mutate',
+    title: 'ساخت جدول جدید (CREATE TABLE)',
+    prompt: 'جدولی با نام `coupons` بساز که دارای ستون‌های `id` (نوع `INTEGER PRIMARY KEY`)، `code` (نوع `TEXT`) و `discount` (نوع `INTEGER`) باشد.',
+    hint: 'ساختار: CREATE TABLE coupons (id INTEGER PRIMARY KEY, code TEXT, discount INTEGER);',
+    mysqlTip: 'در MySQL معمولاً از `INT AUTO_INCREMENT PRIMARY KEY` و `VARCHAR(50)` استفاده می‌کنیم.',
+    solution: 'CREATE TABLE coupons (id INTEGER PRIMARY KEY, code TEXT, discount INTEGER);',
+    verifyQuery: "SELECT name, type FROM pragma_table_info('coupons') ORDER BY cid;",
+    previewQuery: "SELECT cid, name, type, pk FROM pragma_table_info('coupons');",
+    requiredPattern: /create\s+table/i,
+    blocks: ['CREATE TABLE', 'coupons', '(', 'id', 'INTEGER PRIMARY KEY', ',', 'code', 'TEXT', ',', 'discount', 'INTEGER', ')', ';'],
+    distractors: ['DROP TABLE', 'VARCHAR', 'SELECT'],
+    xp: 25
+  },
+  {
+    id: 'p1-l5-sql1',
+    phase: 1,
+    lessonId: 5,
+    type: 'sql-mutate',
+    title: 'حذف جدول (DROP TABLE)',
+    prompt: 'جدول موقت `temp_logs` در دیتابیس ساخته شده است. آن را به صورت کامل و امن (با `IF EXISTS`) حذف کن.',
+    hint: 'از دستور DROP TABLE IF EXISTS temp_logs; استفاده کن.',
+    setupSql: 'CREATE TABLE temp_logs (id INTEGER PRIMARY KEY, msg TEXT);',
+    solution: 'DROP TABLE IF EXISTS temp_logs;',
+    verifyQuery: "SELECT name FROM sqlite_master WHERE type='table' AND name='temp_logs';",
+    previewQuery: "SELECT name AS remaining_tables FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name;",
+    requiredPattern: /drop\s+table\s+if\s+exists/i,
+    patternHint: 'جدول حذف شد! ولی برای جلوگیری از خطا در محیط واقعی حتماً از IF EXISTS هم استفاده کن.',
+    blocks: ['DROP TABLE', 'IF EXISTS', 'temp_logs', ';'],
+    distractors: ['DELETE FROM', 'TRUNCATE', 'users'],
+    xp: 20
+  },
+  {
+    id: 'p1-l6-q1',
+    phase: 1,
+    lessonId: 6,
+    type: 'quiz',
+    title: 'Charset و Collate مناسب زبان فارسی',
+    prompt: 'برای ذخیره بدون مشکل حروف فارسی و ایموجی‌ها در MySQL، بهترین تنظیم Charset و Collate کدام است؟',
+    options: [
+      'latin1 و latin1_swedish_ci',
+      'ascii و ascii_general_ci',
+      'utf8mb4 و utf8mb4_unicode_ci (یا utf8mb4_0900_ai_ci)',
+      'utf8mb3 و binary'
+    ],
+    correctIndex: 2,
+    explanation: 'در MySQL باید همیشه `utf8mb4` انتخاب شود؛ چون `utf8` قدیمی (utf8mb3) فقط ۳ بایتی است و ایموجی‌ها و برخی کاراکترها را پشتیبانی نمی‌کند.',
+    xp: 15
+  },
+  {
+    id: 'p1-l7-q1',
+    phase: 1,
+    lessonId: 7,
+    type: 'quiz',
+    title: 'انتخاب DataType درست در MySQL',
+    prompt: 'برای ذخیره دقیق مبالغ مالی با اعشار (مثلاً قیمت دلاری `19.99`) در MySQL کدام نوع داده باید استفاده شود تا خطای گرد کردن (Floating Point Error) رخ ندهد؟',
+    options: [
+      'FLOAT',
+      'DECIMAL(10, 2)',
+      'VARCHAR(20)',
+      'TINYINT'
+    ],
+    correctIndex: 1,
+    explanation: 'انواع `FLOAT` و `DOUBLE` تقریبی هستند و برای پول خطرناک‌اند؛ برای مبالغ دقیق اعشاری از `DECIMAL(precision, scale)` و برای مبالغ صحیح ریال/تومان از `BIGINT` استفاده می‌شود.',
+    xp: 15
+  },
+  {
+    id: 'p1-l8-sql1',
+    phase: 1,
+    lessonId: 8,
+    type: 'sql-mutate',
+    title: 'تغییر ساختار جدول (ALTER TABLE)',
+    prompt: 'ستون جدیدی با نام `bio` و نوع `TEXT` به جدول `users` اضافه کن.',
+    hint: 'ساختار: ALTER TABLE users ADD COLUMN bio TEXT;',
+    solution: 'ALTER TABLE users ADD COLUMN bio TEXT;',
+    verifyQuery: "SELECT name, type FROM pragma_table_info('users') WHERE name = 'bio';",
+    previewQuery: "SELECT name, type FROM pragma_table_info('users');",
+    requiredPattern: /alter\s+table\s+users\s+add/i,
+    blocks: ['ALTER TABLE', 'users', 'ADD COLUMN', 'bio', 'TEXT', ';'],
+    distractors: ['CREATE COLUMN', 'UPDATE', 'products'],
+    xp: 25
+  },
+
+  // ======================== PHASE 2 (Lessons 9–19) ========================
+  {
+    id: 'p2-l9-sql1',
+    phase: 2,
+    lessonId: 9,
+    type: 'sql-mutate',
+    title: 'ثبت رکورد جدید (INSERT INTO)',
+    prompt: "یک دسته‌بندی جدید با عنوان `'گجت'` و اسلاگ `'gadget'` به جدول `categories` اضافه کن.",
+    hint: "از INSERT INTO categories (title, slug) VALUES ('گجت', 'gadget'); استفاده کن.",
+    solution: "INSERT INTO categories (title, slug) VALUES ('گجت', 'gadget');",
+    verifyQuery: "SELECT title, slug FROM categories WHERE slug = 'gadget';",
+    previewQuery: 'SELECT * FROM categories;',
+    requiredPattern: /insert\s+into/i,
+    blocks: ['INSERT INTO', 'categories', '(', 'title', ',', 'slug', ')', 'VALUES', '(', "'گجت'", ',', "'gadget'", ')', ';'],
+    distractors: ['UPDATE', 'SET', 'products'],
+    xp: 25
+  },
+  {
+    id: 'p2-l10-sql1',
+    phase: 2,
+    lessonId: 10,
+    type: 'sql-select',
+    title: 'اولین SELECT واقعی',
+    prompt: 'تمام ستون‌ها و تمام سطرهای جدول `categories` را نمایش بده.',
+    hint: 'برای انتخاب همه ستون‌ها از علامت * استفاده می‌کنیم: SELECT * FROM categories;',
+    solution: 'SELECT * FROM categories;',
+    orderMatters: false,
+    strictColumns: true,
+    blocks: ['SELECT', '*', 'FROM', 'categories', ';'],
+    distractors: ['WHERE', 'users', 'ALL'],
+    xp: 20
+  },
+  {
+    id: 'p2-l10-sql2',
+    phase: 2,
+    lessonId: 10,
+    type: 'sql-select',
+    title: 'انتخاب ستون‌های مشخص',
+    prompt: 'فقط ستون‌های `full_name` و `city` را از جدول `users` انتخاب کن.',
+    hint: 'ستون‌ها را با کاما از هم جدا کن: SELECT full_name, city FROM users;',
+    solution: 'SELECT full_name, city FROM users;',
+    orderMatters: false,
+    strictColumns: true,
+    blocks: ['SELECT', 'full_name', ',', 'city', 'FROM', 'users', ';'],
+    distractors: ['*', 'email', 'WHERE'],
+    xp: 20
+  },
+  {
+    id: 'p2-l11-sql1',
+    phase: 2,
+    lessonId: 11,
+    type: 'sql-select',
+    title: 'فیلتر کردن با WHERE',
+    prompt: "نام کامل (`full_name`) و ایمیل (`email`) کاربرانی را نمایش بده که شهر آن‌ها (`city`) برابر `'Tehran'` است.",
+    hint: "رشته‌ها در SQL داخل کوتیشن تکی قرار می‌گیرند: WHERE city = 'Tehran'",
+    solution: "SELECT full_name, email FROM users WHERE city = 'Tehran';",
+    orderMatters: false,
+    strictColumns: true,
+    blocks: ['SELECT', 'full_name', ',', 'email', 'FROM', 'users', 'WHERE', 'city', '=', "'Tehran'", ';'],
+    distractors: ['Shiraz', 'AND', '*'],
+    xp: 20
+  },
+  {
+    id: 'p2-l11-sql2',
+    phase: 2,
+    lessonId: 11,
+    type: 'sql-select',
+    title: 'شرط ترکیبی با AND',
+    prompt: "نام (`name`) و قیمت (`price`) محصولاتی را برگردان که برندشان (`brand`) برابر `'Apple'` باشد **و** قیمتشان کمتر از `50000000` باشد.",
+    hint: "دو شرط را با کلیدواژه AND ترکیب کن: WHERE brand = 'Apple' AND price < 50000000",
+    solution: "SELECT name, price FROM products WHERE brand = 'Apple' AND price < 50000000;",
+    orderMatters: false,
+    strictColumns: true,
+    blocks: ['SELECT', 'name', ',', 'price', 'FROM', 'products', 'WHERE', 'brand', '=', "'Apple'", 'AND', 'price', '<', '50000000', ';'],
+    distractors: ['OR', '>', 'users'],
+    xp: 25
+  },
+  {
+    id: 'p2-l12-sql1',
+    phase: 2,
+    lessonId: 12,
+    type: 'sql-select',
+    title: 'حذف تکراری‌ها با DISTINCT',
+    prompt: 'لیست یکتای (بدون تکرار) شهرهای جدول `users` را نمایش بده.',
+    hint: 'قبل از نام ستون از DISTINCT استفاده کن: SELECT DISTINCT city FROM users;',
+    solution: 'SELECT DISTINCT city FROM users;',
+    orderMatters: false,
+    strictColumns: true,
+    requiredPattern: /\bdistinct\b/i,
+    patternHint: 'برای حذف شهرهای تکراری در این درس از کلیدواژه DISTINCT استفاده کن.',
+    blocks: ['SELECT', 'DISTINCT', 'city', 'FROM', 'users', ';'],
+    distractors: ['UNIQUE', '*', 'GROUP BY'],
+    xp: 20
+  },
+  {
+    id: 'p2-l12-sql2',
+    phase: 2,
+    lessonId: 12,
+    type: 'sql-select',
+    title: 'مرتب‌سازی با ORDER BY DESC',
+    prompt: 'نام (`name`) و قیمت (`price`) تمام محصولات را از **گران‌ترین به ارزان‌ترین** مرتب کن.',
+    hint: 'برای مرتب‌سازی نزولی از ORDER BY price DESC استفاده می‌کنیم.',
+    solution: 'SELECT name, price FROM products ORDER BY price DESC;',
+    orderMatters: true,
+    strictColumns: true,
+    blocks: ['SELECT', 'name', ',', 'price', 'FROM', 'products', 'ORDER BY', 'price', 'DESC', ';'],
+    distractors: ['ASC', 'GROUP BY', 'WHERE'],
+    xp: 25
+  },
+  {
+    id: 'p2-l13-sql1',
+    phase: 2,
+    lessonId: 13,
+    type: 'sql-select',
+    title: 'چالش Select: ترکیب فیلتر و مرتب‌سازی',
+    prompt: 'نام (`full_name`) و سن (`age`) کاربران فعال (`is_active = 1`) که سن آن‌ها بیشتر از `25` سال است را به ترتیب سن از **کوچک به بزرگ** نمایش بده.',
+    hint: 'ترتیب صحیح کلیدواژه‌ها: SELECT ... FROM ... WHERE ... AND ... ORDER BY age ASC;',
+    solution: 'SELECT full_name, age FROM users WHERE is_active = 1 AND age > 25 ORDER BY age ASC;',
+    orderMatters: true,
+    strictColumns: true,
+    blocks: ['SELECT', 'full_name', ',', 'age', 'FROM', 'users', 'WHERE', 'is_active', '=', '1', 'AND', 'age', '>', '25', 'ORDER BY', 'age', 'ASC', ';'],
+    distractors: ['DESC', 'OR', '<'],
+    xp: 30
+  },
+  {
+    id: 'p2-l13-sql2',
+    phase: 2,
+    lessonId: 13,
+    type: 'sql-select',
+    title: 'چالش Select: پیدا کردن مقادیر NULL',
+    prompt: 'نام کامل (`full_name`) و ایمیل (`email`) کاربرانی را پیدا کن که شماره موبایل (`phone`) ثبت نکرده‌اند (`NULL` است).',
+    hint: 'در SQL هیچ‌وقت نمی‌نویسیم phone = NULL؛ باید از phone IS NULL استفاده کنیم!',
+    solution: 'SELECT full_name, email FROM users WHERE phone IS NULL;',
+    orderMatters: false,
+    strictColumns: true,
+    blocks: ['SELECT', 'full_name', ',', 'email', 'FROM', 'users', 'WHERE', 'phone', 'IS NULL', ';'],
+    distractors: ['= NULL', 'IS NOT NULL', 'city'],
+    xp: 25
+  },
+  {
+    id: 'p2-l14-sql1',
+    phase: 2,
+    lessonId: 14,
+    type: 'sql-select',
+    title: 'جستجو با LIKE (شروع متن)',
+    prompt: "نام (`name`) و قیمت (`price`) محصولاتی را پیدا کن که نامشان با `'iPhone'` شروع می‌شود.",
+    hint: "الگوی شروع با متن: name LIKE 'iPhone%'",
+    solution: "SELECT name, price FROM products WHERE name LIKE 'iPhone%';",
+    orderMatters: false,
+    strictColumns: true,
+    requiredPattern: /\blike\b/i,
+    blocks: ['SELECT', 'name', ',', 'price', 'FROM', 'products', 'WHERE', 'name', 'LIKE', "'iPhone%'", ';'],
+    distractors: ["'%iPhone'", '=', 'brand'],
+    xp: 25
+  },
+  {
+    id: 'p2-l14-sql2',
+    phase: 2,
+    lessonId: 14,
+    type: 'sql-select',
+    title: 'جستجو با LIKE (شامل متن)',
+    prompt: "نام کاربری (`username`) و ایمیل (`email`) کاربرانی را نمایش بده که ایمیلشان شامل کلمه `'gmail'` باشد.",
+    hint: "برای جستجو در هر جای متن از % در ابتدا و انتها استفاده کن: LIKE '%gmail%'",
+    solution: "SELECT username, email FROM users WHERE email LIKE '%gmail%';",
+    orderMatters: false,
+    strictColumns: true,
+    requiredPattern: /\blike\b/i,
+    blocks: ['SELECT', 'username', ',', 'email', 'FROM', 'users', 'WHERE', 'email', 'LIKE', "'%gmail%'", ';'],
+    distractors: ["'gmail%'", '=', 'full_name'],
+    xp: 25
+  },
+  {
+    id: 'p2-l15-sql1',
+    phase: 2,
+    lessonId: 15,
+    type: 'sql-mutate',
+    title: 'ویرایش رکورد با UPDATE',
+    prompt: "شهر (`city`) کاربری که `username` او `'sara_m'` است را به `'Tehran'` تغییر بده.",
+    hint: "هیچ‌وقت شرط WHERE را در UPDATE فراموش نکن! UPDATE users SET city = 'Tehran' WHERE username = 'sara_m';",
+    solution: "UPDATE users SET city = 'Tehran' WHERE username = 'sara_m';",
+    verifyQuery: "SELECT username, city FROM users WHERE username = 'sara_m';",
+    previewQuery: "SELECT id, full_name, username, city FROM users WHERE username IN ('sara_m', 'ali_rezaei');",
+    requiredPattern: /update\s+users/i,
+    blocks: ['UPDATE', 'users', 'SET', 'city', '=', "'Tehran'", 'WHERE', 'username', '=', "'sara_m'", ';'],
+    distractors: ['INSERT INTO', 'DELETE', 'full_name'],
+    xp: 25
+  },
+  {
+    id: 'p2-l15-sql2',
+    phase: 2,
+    lessonId: 15,
+    type: 'sql-mutate',
+    title: 'ویرایش محاسباتی با UPDATE',
+    prompt: 'موجودی انبار (`stock`) محصول با `id = 12` (`USB-C Hub 7-in-1`) را `10` عدد افزایش بده.',
+    hint: 'می‌توانی روی مقدار فعلی عملیات انجام دهی: SET stock = stock + 10 WHERE id = 12',
+    solution: 'UPDATE products SET stock = stock + 10 WHERE id = 12;',
+    verifyQuery: 'SELECT id, name, stock FROM products WHERE id = 12;',
+    previewQuery: 'SELECT id, name, stock FROM products WHERE id IN (11, 12);',
+    requiredPattern: /update\s+products/i,
+    blocks: ['UPDATE', 'products', 'SET', 'stock', '=', 'stock + 10', 'WHERE', 'id', '=', '12', ';'],
+    distractors: ['price', '10', 'INSERT'],
+    xp: 25
+  },
+  {
+    id: 'p2-l16-sql1',
+    phase: 2,
+    lessonId: 16,
+    type: 'sql-mutate',
+    title: 'حذف رکورد با DELETE',
+    prompt: "تمام سفارش‌هایی را که وضعیت آن‌ها (`status`) برابر `'cancelled'` است از جدول `orders` حذف کن.",
+    hint: "ساختار: DELETE FROM orders WHERE status = 'cancelled';",
+    solution: "DELETE FROM orders WHERE status = 'cancelled';",
+    verifyQuery: 'SELECT id, status FROM orders ORDER BY id;',
+    previewQuery: 'SELECT id, user_id, status, total_amount FROM orders ORDER BY id;',
+    requiredPattern: /delete\s+from\s+orders/i,
+    blocks: ['DELETE FROM', 'orders', 'WHERE', 'status', '=', "'cancelled'", ';'],
+    distractors: ['DROP TABLE', 'UPDATE', "'paid'"],
+    xp: 25
+  },
+  {
+    id: 'p2-l17-q1',
+    phase: 2,
+    lessonId: 17,
+    type: 'quiz',
+    title: 'تفاوت کلیدی TRUNCATE و DELETE',
+    prompt: 'کدام جمله درباره تفاوت `TRUNCATE TABLE logs;` و `DELETE FROM logs;` در MySQL درست است؟',
+    options: [
+      'TRUNCATE کل جدول را از دیتابیس حذف می‌کند مثل DROP TABLE',
+      'TRUNCATE خیلی سریع‌تر تمام سطرها را پاک می‌کند، شمارنده AUTO_INCREMENT را ریست می‌کند و شرط WHERE نمی‌گیرد',
+      'DELETE نمی‌تواند شرط WHERE بگیرد ولی TRUNCATE می‌تواند',
+      'هیچ تفاوتی ندارند'
+    ],
+    correctIndex: 1,
+    explanation: '`TRUNCATE TABLE` یک دستور DDL است که تمام داده‌های جدول را آنی خالی کرده و `AUTO_INCREMENT` را به ۱ برمی‌گرداند، ولی خود ساختار جدول باقی می‌ماند.',
+    xp: 15
+  },
+  {
+    id: 'p2-l18-q1',
+    phase: 2,
+    lessonId: 18,
+    type: 'quiz',
+    title: 'تایپ SET در MySQL',
+    prompt: "اگر ستون `permissions` در MySQL از نوع `SET('read', 'write', 'delete')` باشد، برای پیدا کردن سطرهایی که دسترسی `'write'` دارند کدام تابع استانداردتر است؟",
+    codeSnippet: "SELECT * FROM staff WHERE ________('write', permissions) > 0;",
+    options: [
+      'FIND_IN_SET',
+      'CONTAINS_SET',
+      'ARRAY_HAS',
+      'IN_SET'
+    ],
+    correctIndex: 0,
+    explanation: 'در MySQL ستون `SET` می‌تواند صفر یا چند مقدار از لیست مجاز را هم‌زمان نگه دارد و `FIND_IN_SET(value, set_col)` موقعیت مقدار را برمی‌گرداند.',
+    xp: 15
+  },
+  {
+    id: 'p2-l19-sql1',
+    phase: 2,
+    lessonId: 19,
+    type: 'sql-select',
+    title: 'محدود کردن خروجی با LIMIT',
+    prompt: 'نام (`name`) و قیمت (`price`) **۳ محصول گران‌ترین** فروشگاه را نمایش بده.',
+    hint: 'ابتدا بر اساس price به صورت DESC مرتب کن و بعد LIMIT 3 بزن.',
+    solution: 'SELECT name, price FROM products ORDER BY price DESC LIMIT 3;',
+    orderMatters: true,
+    strictColumns: true,
+    blocks: ['SELECT', 'name', ',', 'price', 'FROM', 'products', 'ORDER BY', 'price', 'DESC', 'LIMIT', '3', ';'],
+    distractors: ['ASC', 'OFFSET', '5'],
+    xp: 25
+  },
+  {
+    id: 'p2-l19-sql2',
+    phase: 2,
+    lessonId: 19,
+    type: 'sql-select',
+    title: 'صفحه‌بندی واقعی (LIMIT + OFFSET)',
+    prompt: 'فرض کن هر صفحه ۴ محصول نمایش می‌دهد. **صفحه دوم** محصولات (`id` و `name`) را مرتب‌شده بر اساس `id` صعودی برگردان.',
+    hint: 'برای صفحه ۲ با سایز ۴ باید ۴ تای اول را رد کنی: ORDER BY id ASC LIMIT 4 OFFSET 4',
+    mysqlTip: 'فرمول صفحه‌بندی: `OFFSET = (page - 1) * pageSize`.',
+    solution: 'SELECT id, name FROM products ORDER BY id ASC LIMIT 4 OFFSET 4;',
+    orderMatters: true,
+    strictColumns: true,
+    requiredPattern: /\boffset\b/i,
+    blocks: ['SELECT', 'id', ',', 'name', 'FROM', 'products', 'ORDER BY', 'id', 'ASC', 'LIMIT', '4', 'OFFSET', '4', ';'],
+    distractors: ['DESC', 'OFFSET', '2', '8'],
+    xp: 30
+  },
+
+  // ======================== PHASE 3 (Lessons 20–24) ========================
+  {
+    id: 'p3-l20-q1',
+    phase: 3,
+    lessonId: 20,
+    type: 'quiz',
+    title: 'ابزارهای GUI برای MySQL',
+    prompt: 'کدام گزینه از ابزارهای گرافیکی (GUI) معروف برای مدیریت، طراحی ERD و اجرای کوئری روی MySQL است؟',
+    options: [
+      'MySQL Workbench، DBeaver و phpMyAdmin',
+      'Nginx و Apache',
+      'PM2 و Nodemon',
+      'Webpack و Vite'
+    ],
+    correctIndex: 0,
+    explanation: 'ابزارهایی مثل MySQL Workbench، DBeaver، DataGrip و TablePlus مدیریت جدول‌ها، ایندکس‌ها، بکاپ و ویژوال‌سازی روابط (ERD) را بسیار سریع می‌کنند.',
+    xp: 15
+  },
+  {
+    id: 'p3-l21-q1',
+    phase: 3,
+    lessonId: 21,
+    type: 'quiz',
+    title: 'کاربرد و سینتکس Trigger در MySQL',
+    prompt: 'در یک `AFTER INSERT` Trigger در MySQL، برای دسترسی به مقادیر سطری که همین الان درج شده از کدام کلیدواژه استفاده می‌کنیم؟',
+    codeSnippet: "CREATE TRIGGER log_new_order\nAFTER INSERT ON orders\nFOR EACH ROW\nBEGIN\n  INSERT INTO audit_logs(order_id) VALUES (______.id);\nEND;",
+    options: [
+      'OLD',
+      'NEW',
+      'THIS',
+      'INSERTED'
+    ],
+    correctIndex: 1,
+    explanation: 'در Triggerها کلیدواژه `NEW` به سطر جدید (در INSERT و UPDATE) و `OLD` به سطر قبلی (در UPDATE و DELETE) اشاره دارد.',
+    xp: 20
+  },
+  {
+    id: 'p3-l21-sql1',
+    phase: 3,
+    lessonId: 21,
+    type: 'sql-mutate',
+    title: 'ساخت یک Trigger واقعی روی جدول!',
+    prompt: 'یک Trigger با نام `trg_log_category` بساز که بعد از هر `INSERT` روی `categories`، مقدار `NEW.slug` را در جدول `audit_logs (action_text)` ثبت کند.',
+    hint: 'ساختار: CREATE TRIGGER trg_log_category AFTER INSERT ON categories BEGIN INSERT INTO audit_logs (action_text) VALUES (NEW.slug); END;',
+    mysqlTip: 'در MySQL بین `ON categories` و `BEGIN` عبارت `FOR EACH ROW` و تغییر `DELIMITER //` هم قرار می‌گیرد.',
+    setupSql: 'CREATE TABLE audit_logs (id INTEGER PRIMARY KEY AUTOINCREMENT, action_text TEXT);',
+    solution: 'CREATE TRIGGER trg_log_category AFTER INSERT ON categories BEGIN INSERT INTO audit_logs (action_text) VALUES (NEW.slug); END;',
+    postExecSql: "INSERT INTO categories (title, slug) VALUES ('ساعت هوشمند', 'smartwatch');",
+    verifyQuery: 'SELECT action_text FROM audit_logs;',
+    previewQuery: 'SELECT * FROM audit_logs;',
+    requiredPattern: /create\s+trigger/i,
+    blocks: ['CREATE TRIGGER', 'trg_log_category', 'AFTER INSERT ON', 'categories', 'BEGIN', 'INSERT INTO', 'audit_logs (action_text)', 'VALUES', '(NEW.slug);', 'END;'],
+    distractors: ['BEFORE DELETE ON', '(OLD.slug);', 'users'],
+    xp: 35
+  },
+  {
+    id: 'p3-l22-sql1',
+    phase: 3,
+    lessonId: 22,
+    type: 'sql-select',
+    title: 'ترکیب دو کوئری با UNION',
+    prompt: "با استفاده از `UNION`، لیست یکتای `full_name` کاربرانی را برگردان که یا ساکن `'Tehran'` هستند یا نقش (`role`) آن‌ها `'vip'` است.",
+    hint: "دو کوئری SELECT full_name FROM users WHERE ... بنویس و با UNION به هم وصل کن.",
+    solution: "SELECT full_name FROM users WHERE city = 'Tehran' UNION SELECT full_name FROM users WHERE role = 'vip';",
+    orderMatters: false,
+    strictColumns: true,
+    requiredPattern: /\bunion\b/i,
+    patternHint: 'خروجی درست است، ولی هدف این درس تسلط روی UNION است — با UNION بازنویسی‌اش کن.',
+    blocks: ['SELECT', 'full_name', 'FROM', 'users', 'WHERE', "city = 'Tehran'", 'UNION', 'SELECT', 'full_name', 'FROM', 'users', 'WHERE', "role = 'vip'", ';'],
+    distractors: ['INTERSECT', 'JOIN', 'OR'],
+    xp: 25
+  },
+  {
+    id: 'p3-l22-sql2',
+    phase: 3,
+    lessonId: 22,
+    type: 'sql-select',
+    title: 'اشتراک دو مجموعه با INTERSECT',
+    prompt: "با استفاده از `INTERSECT`، شناسه (`id`) کاربران `'vip'` که حداقل یک سفارش در جدول `orders` ثبت کرده‌اند را پیدا کن.",
+    hint: "SELECT id FROM users WHERE role = 'vip' INTERSECT SELECT user_id FROM orders;",
+    mysqlTip: 'دستور `INTERSECT` از MySQL 8.0.31 به بعد به صورت بومی اضافه شده است!',
+    solution: "SELECT id FROM users WHERE role = 'vip' INTERSECT SELECT user_id FROM orders;",
+    orderMatters: false,
+    strictColumns: false,
+    requiredPattern: /\bintersect\b/i,
+    patternHint: 'برای پیدا کردن اشتراک دو کوئری در این درس از INTERSECT استفاده کن.',
+    blocks: ['SELECT', 'id', 'FROM', 'users', 'WHERE', "role = 'vip'", 'INTERSECT', 'SELECT', 'user_id', 'FROM', 'orders', ';'],
+    distractors: ['UNION', 'EXCEPT', 'id'],
+    xp: 30
+  },
+  {
+    id: 'p3-l23-q1',
+    phase: 3,
+    lessonId: 23,
+    type: 'quiz',
+    title: 'نکته طلایی طراحی دیتابیس (رابطه N:M)',
+    prompt: 'در یک فروشگاه، هر سفارش می‌تواند شامل چند محصول باشد و هر محصول می‌تواند در چند سفارش باشد (رابطه چند به چند). روش صحیح پیاده‌سازی آن چیست؟',
+    options: [
+      'ذخیره لیست ID محصولات با کاما داخل یک ستون TEXT در جدول orders',
+      'ساخت یک جدول واسط (Junction Table) مثل order_items که کلید خارجی هر دو جدول را نگه دارد',
+      'ساخت ۱۰ ستون product_1 تا product_10 در جدول orders',
+      'تکرار کامل اطلاعات محصول در جدول users'
+    ],
+    correctIndex: 1,
+    explanation: 'جدول واسط (`order_items`) استاندارد نرمال‌سازی (1NF/3NF) است و اجازه می‌دهد ستون‌های مربوط به رابطه مثل `quantity` و `unit_price` را هم دقیق ذخیره کنیم.',
+    xp: 20
+  },
+  {
+    id: 'p3-l24-q1',
+    phase: 3,
+    lessonId: 24,
+    type: 'quiz',
+    title: 'اکسپورت و بکاپ‌گیری در MySQL',
+    prompt: 'کدام دستور خط فرمان برای گرفتن فایل بکاپ SQL از دیتابیس `shop_db` در MySQL استفاده می‌شود؟',
+    options: [
+      'mysqldump -u root -p shop_db > backup.sql',
+      'mysql-export shop_db backup.sql',
+      'SELECT BACKUP INTO backup.sql;',
+      'git dump shop_db'
+    ],
+    correctIndex: 0,
+    explanation: 'ابزار `mysqldump` خروجی کامل ساختار و داده‌ها را به فایل `.sql` می‌نویسد و برای بازیابی (Import) از `mysql -u root -p shop_db < backup.sql` استفاده می‌کنیم.',
+    xp: 15
+  },
+
+  // ======================== PHASE 4 (Lessons 25–37) ========================
+  {
+    id: 'p4-l25-q1',
+    phase: 4,
+    lessonId: 25,
+    type: 'quiz',
+    title: 'فلسفه Foreign Key',
+    prompt: 'مهم‌ترین مزیت تعریف `FOREIGN KEY (user_id) REFERENCES users(id)` روی جدول `orders` چیست؟',
+    options: [
+      'باعث می‌شود کوئری‌های SELECT خودکار فارسی شوند',
+      'تضمین یکپارچگی ارجاعی (Referential Integrity): اجازه ثبت سفارش برای کاربر ناموجود را نمی‌دهد',
+      'حجم دیتابیس را نصف می‌کند',
+      'نیاز به Primary Key را از بین می‌برد'
+    ],
+    correctIndex: 1,
+    explanation: 'کلید خارجی جلوی ایجاد داده‌های یتیم (Orphan Records) را می‌گیرد تا هیچ سفارشی به یک `user_id` نامعتبر اشاره نکند.',
+    xp: 15
+  },
+  {
+    id: 'p4-l26-sql1',
+    phase: 4,
+    lessonId: 26,
+    type: 'sql-select',
+    title: 'تمرین دیتابیس فروشگاه',
+    prompt: "شناسه سفارش (`id`)، `user_id` و مبلغ کل (`total_amount`) سفارش‌هایی را نمایش بده که وضعیتشان `'paid'` بوده و مبلغشان بیشتر از `20000000` تومان باشد.",
+    hint: "WHERE status = 'paid' AND total_amount > 20000000",
+    solution: "SELECT id, user_id, total_amount FROM orders WHERE status = 'paid' AND total_amount > 20000000;",
+    orderMatters: false,
+    strictColumns: true,
+    blocks: ['SELECT', 'id, user_id, total_amount', 'FROM', 'orders', 'WHERE', "status = 'paid'", 'AND', 'total_amount > 20000000', ';'],
+    distractors: ["status = 'shipped'", 'OR', 'products'],
+    xp: 25
+  },
+  {
+    id: 'p4-l27-sql1',
+    phase: 4,
+    lessonId: 27,
+    type: 'sql-select',
+    title: 'اولین INNER JOIN (محصولات + دسته‌بندی)',
+    prompt: 'نام هر محصول (`products.name`) را در کنار عنوان دسته‌بندی آن (`categories.title`) با استفاده از `JOIN` نمایش بده.',
+    hint: 'دو جدول products و categories را روی products.category_id = categories.id به هم وصل کن.',
+    solution: 'SELECT products.name, categories.title FROM products JOIN categories ON products.category_id = categories.id;',
+    orderMatters: false,
+    strictColumns: false,
+    requiredPattern: /\bjoin\b/i,
+    blocks: ['SELECT', 'products.name', ',', 'categories.title', 'FROM', 'products', 'JOIN', 'categories', 'ON', 'products.category_id = categories.id', ';'],
+    distractors: ['WHERE', 'products.id = categories.id', 'users'],
+    xp: 30
+  },
+  {
+    id: 'p4-l27-sql2',
+    phase: 4,
+    lessonId: 27,
+    type: 'sql-select',
+    title: 'JOIN سفارش‌ها با کاربران',
+    prompt: "شناسه سفارش (`orders.id`)، نام کامل مشتری (`users.full_name`) و مبلغ (`orders.total_amount`) را فقط برای سفارش‌های `'paid'` نمایش بده.",
+    hint: "جدول orders و users را روی orders.user_id = users.id جوین بزن و شرط WHERE orders.status = 'paid' بگذار.",
+    solution: "SELECT orders.id, users.full_name, orders.total_amount FROM orders JOIN users ON orders.user_id = users.id WHERE orders.status = 'paid';",
+    orderMatters: false,
+    strictColumns: false,
+    requiredPattern: /\bjoin\b/i,
+    blocks: ['SELECT', 'orders.id, users.full_name, orders.total_amount', 'FROM', 'orders', 'JOIN', 'users', 'ON', 'orders.user_id = users.id', 'WHERE', "orders.status = 'paid'", ';'],
+    distractors: ['LEFT JOIN', 'orders.id = users.id', "orders.status = 'cancelled'"],
+    xp: 30
+  },
+  {
+    id: 'p4-l28-sql1',
+    phase: 4,
+    lessonId: 28,
+    type: 'sql-select',
+    title: 'جادوی LEFT JOIN: کاربران بدون سفارش!',
+    prompt: 'نام کامل (`users.full_name`) و ایمیل (`users.email`) کاربرانی را پیدا کن که **هیچ سفارشی** ثبت نکرده‌اند.',
+    hint: 'از users LEFT JOIN orders ON users.id = orders.user_id استفاده کن و شرط WHERE orders.id IS NULL بگذار!',
+    solution: 'SELECT users.full_name, users.email FROM users LEFT JOIN orders ON users.id = orders.user_id WHERE orders.id IS NULL;',
+    orderMatters: false,
+    strictColumns: false,
+    requiredPattern: /left\s+(outer\s+)?join/i,
+    patternHint: 'نتیجه درست است! اما در این درس حتماً با LEFT JOIN و IS NULL حلش کن (یکی از پرتکرارترین سوالات مصاحبه‌های SQL!).',
+    blocks: ['SELECT', 'users.full_name, users.email', 'FROM', 'users', 'LEFT JOIN', 'orders', 'ON', 'users.id = orders.user_id', 'WHERE', 'orders.id IS NULL', ';'],
+    distractors: ['INNER JOIN', 'orders.id IS NOT NULL', 'RIGHT JOIN'],
+    xp: 35
+  },
+  {
+    id: 'p4-l28-sql2',
+    phase: 4,
+    lessonId: 28,
+    type: 'sql-select',
+    title: 'LEFT JOIN دسته‌بندی‌ها با محصولات',
+    prompt: 'عنوان (`categories.title`) تمام دسته‌بندی‌ها (حتی آن‌هایی که محصولی ندارند) را در کنار تعداد محصولاتشان (`COUNT(products.id)`) نمایش بده.',
+    hint: 'از categories LEFT JOIN products ON categories.id = products.category_id و GROUP BY categories.id استفاده کن (دقت کن COUNT(products.id) نه COUNT(*)).',
+    solution: 'SELECT categories.title, COUNT(products.id) AS product_count FROM categories LEFT JOIN products ON categories.id = products.category_id GROUP BY categories.id, categories.title;',
+    orderMatters: false,
+    strictColumns: false,
+    requiredPattern: /left\s+(outer\s+)?join/i,
+    blocks: ['SELECT', 'categories.title, COUNT(products.id) AS product_count', 'FROM', 'categories', 'LEFT JOIN', 'products', 'ON', 'categories.id = products.category_id', 'GROUP BY', 'categories.id, categories.title', ';'],
+    distractors: ['COUNT(*)', 'INNER JOIN', 'HAVING'],
+    xp: 35
+  },
+  {
+    id: 'p4-l29-sql1',
+    phase: 4,
+    lessonId: 29,
+    type: 'sql-select',
+    title: 'توابع تجمعی (COUNT و SUM)',
+    prompt: "تعداد کل سفارش‌های `'paid'` و مجموع کل مبلغ (`total_amount`) آن‌ها را در یک سطر با نام‌های `paid_count` و `total_revenue` محاسبه کن.",
+    hint: "SELECT COUNT(*) AS paid_count, SUM(total_amount) AS total_revenue FROM orders WHERE status = 'paid';",
+    solution: "SELECT COUNT(*) AS paid_count, SUM(total_amount) AS total_revenue FROM orders WHERE status = 'paid';",
+    orderMatters: false,
+    strictColumns: true,
+    blocks: ['SELECT', 'COUNT(*) AS paid_count', ',', 'SUM(total_amount) AS total_revenue', 'FROM', 'orders', 'WHERE', "status = 'paid'", ';'],
+    distractors: ['AVG(total_amount)', 'GROUP BY', 'products'],
+    xp: 25
+  },
+  {
+    id: 'p4-l29-sql2',
+    phase: 4,
+    lessonId: 29,
+    type: 'sql-select',
+    title: 'توابع متنی (UPPER و LENGTH)',
+    prompt: 'نام کاربری (`username`) کاربران را با حروف بزرگ (`UPPER`) و طول کاراکتری آن (`LENGTH`) فقط برای کاربران نقش `admin` نمایش بده.',
+    hint: "SELECT UPPER(username), LENGTH(username) FROM users WHERE role = 'admin';",
+    solution: "SELECT UPPER(username) AS upper_name, LENGTH(username) AS name_len FROM users WHERE role = 'admin';",
+    orderMatters: false,
+    strictColumns: false,
+    requiredPattern: /upper\s*\(.*length\s*\(/is,
+    blocks: ['SELECT', 'UPPER(username) AS upper_name', ',', 'LENGTH(username) AS name_len', 'FROM', 'users', 'WHERE', "role = 'admin'", ';'],
+    distractors: ['LOWER(username)', 'COUNT(username)', "'vip'"],
+    xp: 25
+  },
+  {
+    id: 'p4-l30-q1',
+    phase: 4,
+    lessonId: 30,
+    type: 'quiz',
+    title: 'مدیریت حذف در Foreign Key Constraint',
+    prompt: 'اگر روی جدول `order_items` قید `ON DELETE CASCADE` برای `order_id` تعریف شده باشد و یک سفارش از `orders` حذف شود، چه اتفاقی می‌افتد؟',
+    options: [
+      'دیتابیس خطا می‌دهد و اجازه حذف سفارش را نمی‌دهد',
+      'تمام ردیف‌های مرتبط در order_items به صورت خودکار حذف می‌شوند',
+      'مقدار order_id در order_items برابر NULL می‌شود',
+      'کل جدول order_items حذف (DROP) می‌شود'
+    ],
+    correctIndex: 1,
+    explanation: '`ON DELETE CASCADE` فرزندان مرتبط را خودکار حذف می‌کند؛ `SET NULL` مقدار FK را NULL می‌کند و `RESTRICT` جلوی حذف والد را می‌گیرد.',
+    xp: 20
+  },
+  {
+    id: 'p4-l31-sql1',
+    phase: 4,
+    lessonId: 31,
+    type: 'sql-mutate',
+    title: 'تعریف Constraint روی ستون‌ها',
+    prompt: 'جدول `reviews` را با ستون‌های `id` (`INTEGER PRIMARY KEY`)، `comment` (`TEXT NOT NULL`) و `rating` (`INTEGER NOT NULL CHECK (rating BETWEEN 1 AND 5)`) بساز.',
+    hint: 'CREATE TABLE reviews (id INTEGER PRIMARY KEY, comment TEXT NOT NULL, rating INTEGER NOT NULL CHECK (rating BETWEEN 1 AND 5));',
+    solution: 'CREATE TABLE reviews (id INTEGER PRIMARY KEY, comment TEXT NOT NULL, rating INTEGER NOT NULL CHECK (rating BETWEEN 1 AND 5));',
+    postExecSql: "INSERT INTO reviews (id, comment, rating) VALUES (1, 'Great product', 5);",
+    verifyQuery: 'SELECT id, comment, rating FROM reviews;',
+    previewQuery: 'SELECT * FROM reviews;',
+    requiredPattern: /check\s*\(/i,
+    patternHint: 'جدول ساخته شد ولی قید CHECK روی ستون rating را هم حتماً اضافه کن.',
+    blocks: ['CREATE TABLE', 'reviews', '(', 'id INTEGER PRIMARY KEY,', 'comment TEXT NOT NULL,', 'rating INTEGER NOT NULL', 'CHECK (rating BETWEEN 1 AND 5)', ');'],
+    distractors: ['UNIQUE', 'DEFAULT 10', 'ALTER TABLE'],
+    xp: 30
+  },
+  {
+    id: 'p4-l32-sql1',
+    phase: 4,
+    lessonId: 32,
+    type: 'sql-select',
+    title: 'فیلتر تمیز با IN',
+    prompt: "نام کامل (`full_name`) و شهر (`city`) کاربرانی را نمایش بده که ساکن یکی از شهرهای `'Shiraz'`، `'Isfahan'` یا `'Tabriz'` باشند (با استفاده از `IN`).",
+    hint: "WHERE city IN ('Shiraz', 'Isfahan', 'Tabriz')",
+    solution: "SELECT full_name, city FROM users WHERE city IN ('Shiraz', 'Isfahan', 'Tabriz');",
+    orderMatters: false,
+    strictColumns: true,
+    requiredPattern: /\bin\s*\(/i,
+    patternHint: 'خروجی درست است! اما به جای چندین OR از عملگر تمیز IN (...) استفاده کن.',
+    blocks: ['SELECT', 'full_name, city', 'FROM', 'users', 'WHERE', 'city', 'IN', "('Shiraz', 'Isfahan', 'Tabriz')", ';'],
+    distractors: ['BETWEEN', 'LIKE', "'Tehran'"],
+    xp: 25
+  },
+  {
+    id: 'p4-l32-sql2',
+    phase: 4,
+    lessonId: 32,
+    type: 'sql-select',
+    title: 'فیلتر بازه‌ای با BETWEEN',
+    prompt: 'نام (`name`) و قیمت (`price`) محصولاتی را نمایش بده که قیمتشان بین `1000000` تا `15000000` تومان باشد (با `BETWEEN`).',
+    hint: 'WHERE price BETWEEN 1000000 AND 15000000',
+    solution: 'SELECT name, price FROM products WHERE price BETWEEN 1000000 AND 15000000;',
+    orderMatters: false,
+    strictColumns: true,
+    requiredPattern: /\bbetween\b/i,
+    patternHint: 'نتیجه درست است! ولی هدف تمرین استفاده از کلیدواژه BETWEEN است.',
+    blocks: ['SELECT', 'name, price', 'FROM', 'products', 'WHERE', 'price', 'BETWEEN', '1000000', 'AND', '15000000', ';'],
+    distractors: ['IN', 'OR', '50000000'],
+    xp: 25
+  },
+  {
+    id: 'p4-l33-sql1',
+    phase: 4,
+    lessonId: 33,
+    type: 'sql-select',
+    title: 'گروه‌بندی با GROUP BY',
+    prompt: 'تعداد کاربران هر شهر را با ستون‌های `city` و `user_count` محاسبه کن و بر اساس `user_count` نزولی مرتب کن.',
+    hint: 'SELECT city, COUNT(*) AS user_count FROM users GROUP BY city ORDER BY user_count DESC;',
+    solution: 'SELECT city, COUNT(*) AS user_count FROM users GROUP BY city ORDER BY user_count DESC;',
+    orderMatters: false,
+    strictColumns: true,
+    requiredPattern: /group\s+by/i,
+    blocks: ['SELECT', 'city, COUNT(*) AS user_count', 'FROM', 'users', 'GROUP BY', 'city', 'ORDER BY', 'user_count DESC', ';'],
+    distractors: ['HAVING', 'DISTINCT', 'WHERE'],
+    xp: 30
+  },
+  {
+    id: 'p4-l33-sql2',
+    phase: 4,
+    lessonId: 33,
+    type: 'sql-select',
+    title: 'گزارش مجموع خرید هر کاربر (GROUP BY + SUM)',
+    prompt: "برای سفارش‌هایی که وضعیتشان `'paid'` یا `'shipped'` است، مجموع مبلغ خرید هر `user_id` را با نام `total_spent` محاسبه کن.",
+    hint: "ابتدا با WHERE status IN ('paid', 'shipped') فیلتر کن و بعد GROUP BY user_id بزن.",
+    solution: "SELECT user_id, SUM(total_amount) AS total_spent FROM orders WHERE status IN ('paid', 'shipped') GROUP BY user_id;",
+    orderMatters: false,
+    strictColumns: true,
+    requiredPattern: /group\s+by/i,
+    blocks: ['SELECT', 'user_id, SUM(total_amount) AS total_spent', 'FROM', 'orders', 'WHERE', "status IN ('paid', 'shipped')", 'GROUP BY', 'user_id', ';'],
+    distractors: ['HAVING', 'COUNT(*)', 'products'],
+    xp: 30
+  },
+  {
+    id: 'p4-l34-sql1',
+    phase: 4,
+    lessonId: 34,
+    type: 'sql-select',
+    title: 'فیلتر روی گروه‌ها با HAVING',
+    prompt: 'شهرهایی (`city`) را همراه با تعداد کاربرانشان (`user_count`) نمایش بده که **حداقل ۲ کاربر** دارند.',
+    hint: 'فیلتر روی نتیجه COUNT(*) باید در HAVING بیاید نه WHERE: GROUP BY city HAVING COUNT(*) >= 2;',
+    solution: 'SELECT city, COUNT(*) AS user_count FROM users GROUP BY city HAVING COUNT(*) >= 2;',
+    orderMatters: false,
+    strictColumns: true,
+    requiredPattern: /\bhaving\b/i,
+    blocks: ['SELECT', 'city, COUNT(*) AS user_count', 'FROM', 'users', 'GROUP BY', 'city', 'HAVING', 'COUNT(*) >= 2', ';'],
+    distractors: ['WHERE', 'COUNT(*) > 5', 'LIMIT 2'],
+    xp: 30
+  },
+  {
+    id: 'p4-l34-sql2',
+    phase: 4,
+    lessonId: 34,
+    type: 'sql-select',
+    title: 'HAVING با میانگین قیمت دسته‌بندی‌ها',
+    prompt: '`category_id` و میانگین قیمت محصولات (`avg_price`) دسته‌بندی‌هایی را برگردان که میانگین قیمتشان بیشتر از `20000000` تومان است.',
+    hint: 'SELECT category_id, AVG(price) AS avg_price FROM products GROUP BY category_id HAVING AVG(price) > 20000000;',
+    solution: 'SELECT category_id, AVG(price) AS avg_price FROM products GROUP BY category_id HAVING AVG(price) > 20000000;',
+    orderMatters: false,
+    strictColumns: true,
+    requiredPattern: /\bhaving\b/i,
+    blocks: ['SELECT', 'category_id, AVG(price) AS avg_price', 'FROM', 'products', 'GROUP BY', 'category_id', 'HAVING', 'AVG(price) > 20000000', ';'],
+    distractors: ['WHERE', 'SUM(price)', 'MAX(price)'],
+    xp: 30
+  },
+  {
+    id: 'p4-l35-sql1',
+    phase: 4,
+    lessonId: 35,
+    type: 'sql-select',
+    title: 'جایگزینی NULL با IFNULL / COALESCE',
+    prompt: "نام کامل (`full_name`) و شماره تماس کاربران را نمایش بده؛ اگر `phone` برابر `NULL` بود به جایش `'No Phone'` نمایش بده (با نام ستون `contact`).",
+    hint: "می‌توانی هم از IFNULL(phone, 'No Phone') و هم از COALESCE(phone, 'No Phone') استفاده کنی!",
+    solution: "SELECT full_name, COALESCE(phone, 'No Phone') AS contact FROM users;",
+    orderMatters: false,
+    strictColumns: true,
+    requiredPattern: /(coalesce|ifnull)\s*\(/i,
+    blocks: ['SELECT', 'full_name,', "COALESCE(phone, 'No Phone') AS contact", 'FROM', 'users', ';'],
+    distractors: ['IS NULL', 'WHERE', 'email'],
+    xp: 25
+  },
+  {
+    id: 'p4-l35-sql2',
+    phase: 4,
+    lessonId: 35,
+    type: 'sql-select',
+    title: 'محاسبه قیمت نهایی با COALESCE',
+    prompt: 'نام هر محصول (`name`) و قیمت نهایی آن (`final_price`) را نمایش بده: اگر `discount_price` داشت همان و در غیر این صورت `price` اصلی.',
+    hint: 'COALESCE(discount_price, price) AS final_price اولین مقدار غیر NULL را برمی‌گرداند.',
+    solution: 'SELECT name, COALESCE(discount_price, price) AS final_price FROM products;',
+    orderMatters: false,
+    strictColumns: true,
+    requiredPattern: /(coalesce|ifnull)\s*\(/i,
+    blocks: ['SELECT', 'name,', 'COALESCE(discount_price, price) AS final_price', 'FROM', 'products', ';'],
+    distractors: ['COALESCE(price, discount_price)', 'SUM(price)', 'WHERE'],
+    xp: 25
+  },
+  {
+    id: 'p4-l36-q1',
+    phase: 4,
+    lessonId: 36,
+    type: 'quiz',
+    title: 'عبارات باقاعده (REGEXP) در MySQL',
+    prompt: 'در MySQL کدام کوئری محصولاتی را پیدا می‌کند که نامشان با عدد تمام می‌شود؟',
+    options: [
+      "SELECT * FROM products WHERE name REGEXP '^[0-9]';",
+      "SELECT * FROM products WHERE name REGEXP '[0-9]$';",
+      "SELECT * FROM products WHERE name LIKE '[0-9]$';",
+      "SELECT * FROM products WHERE name = '[0-9]';"
+    ],
+    correctIndex: 1,
+    explanation: 'در Regex علامت `^` ابتدای رشته و `$` انتهای رشته را نشان می‌دهد؛ پس `[0-9]$` یعنی رشته با یک رقم تمام شود.',
+    xp: 20
+  },
+  {
+    id: 'p4-l37-sql1',
+    phase: 4,
+    lessonId: 37,
+    type: 'sql-mutate',
+    title: 'ساخت INDEX برای افزایش سرعت جستجو',
+    prompt: 'یک ایندکس به نام `idx_users_city` روی ستون `city` از جدول `users` بساز.',
+    hint: 'ساختار: CREATE INDEX idx_users_city ON users(city);',
+    solution: 'CREATE INDEX idx_users_city ON users(city);',
+    verifyQuery: "SELECT name, tbl_name FROM sqlite_master WHERE type='index' AND name='idx_users_city';",
+    previewQuery: "SELECT name AS index_name, tbl_name AS table_name FROM sqlite_master WHERE type='index' AND name NOT LIKE 'sqlite_%';",
+    requiredPattern: /create\s+index/i,
+    blocks: ['CREATE INDEX', 'idx_users_city', 'ON', 'users', '(city)', ';'],
+    distractors: ['ALTER INDEX', 'products', '(email)'],
+    xp: 25
+  },
+  {
+    id: 'p4-l37-q1',
+    phase: 4,
+    lessonId: 37,
+    type: 'quiz',
+    title: 'تحلیل عملکرد با EXPLAIN و Composite Index',
+    prompt: 'اگر یک ایندکس ترکیبی `(city, age)` روی جدول `users` داشته باشیم، برای بررسی اینکه MySQL واقعاً از ایندکس استفاده می‌کند یا Full Table Scan می‌زند از چه دستوری استفاده می‌کنیم؟',
+    options: [
+      'DEBUG SELECT ...',
+      'EXPLAIN SELECT ...',
+      'BENCHMARK SELECT ...',
+      'TRACE INDEX ...'
+    ],
+    correctIndex: 1,
+    explanation: 'دستور `EXPLAIN` پلن اجرای کوئری (Execution Plan) را نشان می‌دهد. یادت باشد در ایندکس ترکیبی `(city, age)` قانون Leftmost Prefix برقرار است (شرط روی `city` یا `city + age` از ایندکس سود می‌برد).',
+    xp: 20
+  },
+
+  // ======================== PHASE 5 (Lessons 38–42) ========================
+  {
+    id: 'p5-l38-q1',
+    phase: 5,
+    lessonId: 38,
+    type: 'quiz',
+    title: 'Connection Pool در Node.js',
+    prompt: 'چرا در پروژه‌های واقعی Node.js به جای `mysql.createConnection()` از `mysql.createPool()` استفاده می‌کنیم؟',
+    options: [
+      'چون createConnection اصلاً از SELECT پشتیبانی نمی‌کند',
+      'چون Pool چندین اتصال را مدیریت و بازاستفاده می‌کند، زیر بار ترافیک هم‌زمان کرش نمی‌کند و اتصال‌های قطع‌شده را ترمیم می‌کند',
+      'چون Pool فقط روی MongoDB کار می‌کند',
+      'چون Pool نیاز به رمز عبور دیتابیس ندارد'
+    ],
+    correctIndex: 1,
+    explanation: 'در بک‌اند واقعی، `createPool` با مدیریت بهینه استخر اتصالات باعث کارایی بالا و پایداری سرور در درخواست‌های هم‌زمان می‌شود.',
+    xp: 20
+  },
+  {
+    id: 'p5-l39-q1',
+    phase: 5,
+    lessonId: 39,
+    type: 'quiz',
+    title: 'جلوگیری از SQL Injection در mysql2',
+    prompt: 'کدام روش اجرای کوئری در Node.js با `mysql2` کاملاً در برابر حمله **SQL Injection** امن است؟',
+    options: [
+      'pool.query(`SELECT * FROM users WHERE email = \'${req.body.email}\'`)',
+      "pool.execute('SELECT * FROM users WHERE email = ?', [req.body.email])",
+      "pool.query('SELECT * FROM users WHERE email = ' + req.body.email)",
+      'هیچ تفاوت امنیتی بین آن‌ها نیست'
+    ],
+    correctIndex: 1,
+    explanation: 'همیشه از Parameterized Queries (علامت `?` و آرایه مقادیر) استفاده کن تا ورودی کاربر به عنوان «داده» ارسال شود نه «کد SQL»!',
+    xp: 20
+  },
+  {
+    id: 'p5-l40-q1',
+    phase: 5,
+    lessonId: 40,
+    type: 'quiz',
+    title: 'بررسی نتیجه UPDATE و DELETE در Node.js',
+    prompt: 'وقتی در `mysql2` یک کوئری `UPDATE` یا `DELETE` اجرا می‌کنیم، از کدام فیلد آبجکت نتیجه می‌فهمیم آیا رکوردی واقعاً پیدا و تغییر داده شده یا نه؟',
+    codeSnippet: "const [result] = await pool.execute('DELETE FROM orders WHERE id = ?', [id]);\nif (result.________ === 0) return res.status(404).json({ error: 'Not found' });",
+    options: [
+      'result.length',
+      'result.affectedRows',
+      'result.deletedCount',
+      'result.totalRows'
+    ],
+    correctIndex: 1,
+    explanation: 'در `mysql2` برای INSERT فیلد `insertId` و برای UPDATE/DELETE فیلد `affectedRows` تعداد سطرهای تحت تاثیر را برمی‌گرداند.',
+    xp: 20
+  },
+  {
+    id: 'p5-l41-q1',
+    phase: 5,
+    lessonId: 41,
+    type: 'quiz',
+    title: 'استفاده از Promise با mysql2',
+    prompt: 'برای نوشتن کد تمیز با `async/await` در پکیج `mysql2` کدام ایمپورت و ساختار صحیح است؟',
+    options: [
+      "import mysql from 'mysql2/promise';\nconst [rows] = await pool.execute('SELECT * FROM products');",
+      "import mysql from 'mysql2/sync';\nconst rows = pool.execute('SELECT * FROM products');",
+      "import mysql from 'mysql2';\nconst rows = new Promise(pool.query);",
+      'mysql2 از async/await پشتیبانی نمی‌کند'
+    ],
+    correctIndex: 0,
+    explanation: 'ایمپورت از `mysql2/promise` (یا صدا زدن `pool.promise()`) اجازه می‌دهد با `await` و Destructuring `[rows, fields]` بسیار تمیز کار کنیم.',
+    xp: 20
+  },
+  {
+    id: 'p5-l42-q1',
+    phase: 5,
+    lessonId: 42,
+    type: 'quiz',
+    title: 'معماری پوشه‌بندی تمیز Node.js + MySQL',
+    prompt: 'در یک پروژه حرفه‌ای Express + MySQL، بهترین محل نوشتن کوئری‌های SQL و جدا نگه داشتن آن‌ها از منطق HTTP چیست؟',
+    options: [
+      'نوشتن همه کوئری‌ها مستقیم داخل فایل app.js',
+      'قرار دادن تنظیمات اتصال در config/db.js و جداسازی لایه‌ها به routes/، controllers/ و repositories (یا models/services)',
+      'نوشتن کوئری‌ها داخل فایل CSS فرانت‌اند',
+      'ساخت یک اتصال جدید داخل هر خط از route'
+    ],
+    correctIndex: 1,
+    explanation: 'جداسازی `config/db.js` (Pool)، `routes/`، `controllers/` (مدیریت req/res) و `models/repositories/` (کوئری‌های SQL) کد را تست‌پذیر، خوانا و مقیاس‌پذیر می‌کند.',
+    xp: 20
+  },
+
+  // ======================== PHASE 6: REAL-WORLD BOSS CHALLENGES ========================
+  {
+    id: 'p6-boss-1',
+    phase: 6,
+    lessonId: 43,
+    type: 'sql-select',
+    title: 'چالش ۱: ۳ مشتری برتر فروشگاه 🏆',
+    prompt: "نام کامل (`full_name`) و مجموع خرید (`total_spent`) **۳ مشتری برتر** را فقط بر اساس سفارش‌های `'paid'` و `'shipped'` محاسبه کن و از بیشترین خرید به کمترین مرتب کن.",
+    hint: "جدول users و orders را JOIN بزن، روی status IN ('paid', 'shipped') فیلتر کن، GROUP BY users.id بزن، ORDER BY total_spent DESC و LIMIT 3.",
+    solution: "SELECT u.full_name, SUM(o.total_amount) AS total_spent FROM users u JOIN orders o ON u.id = o.user_id WHERE o.status IN ('paid', 'shipped') GROUP BY u.id, u.full_name ORDER BY total_spent DESC LIMIT 3;",
+    orderMatters: true,
+    strictColumns: true,
+    blocks: ['SELECT', 'u.full_name, SUM(o.total_amount) AS total_spent', 'FROM', 'users u', 'JOIN', 'orders o', 'ON', 'u.id = o.user_id', 'WHERE', "o.status IN ('paid', 'shipped')", 'GROUP BY', 'u.id, u.full_name', 'ORDER BY', 'total_spent DESC', 'LIMIT 3', ';'],
+    distractors: ['LEFT JOIN', 'HAVING', 'LIMIT 5'],
+    xp: 45
+  },
+  {
+    id: 'p6-boss-2',
+    phase: 6,
+    lessonId: 43,
+    type: 'sql-select',
+    title: 'چالش ۲: گزارش درآمد به تفکیک دسته‌بندی 📊',
+    prompt: "عنوان هر دسته‌بندی (`title`) و مجموع درآمد واقعی فروش آن (`revenue` = مجموع `quantity * unit_price`) را برای سفارش‌های غیرلغوشده (`o.status != 'cancelled'`) محاسبه و نزولی مرتب کن.",
+    hint: "۴ جدول categories → products → order_items → orders را JOIN بزن و SUM(oi.quantity * oi.unit_price) را روی GROUP BY c.id محاسبه کن.",
+    solution: "SELECT c.title, SUM(oi.quantity * oi.unit_price) AS revenue FROM categories c JOIN products p ON c.id = p.category_id JOIN order_items oi ON p.id = oi.product_id JOIN orders o ON oi.order_id = o.id WHERE o.status != 'cancelled' GROUP BY c.id, c.title ORDER BY revenue DESC;",
+    orderMatters: true,
+    strictColumns: true,
+    blocks: ['SELECT', 'c.title, SUM(oi.quantity * oi.unit_price) AS revenue', 'FROM', 'categories c', 'JOIN products p ON c.id = p.category_id', 'JOIN order_items oi ON p.id = oi.product_id', 'JOIN orders o ON oi.order_id = o.id', "WHERE o.status != 'cancelled'", 'GROUP BY c.id, c.title', 'ORDER BY revenue DESC', ';'],
+    distractors: ['SUM(p.price)', "WHERE o.status = 'cancelled'", 'LIMIT 2'],
+    xp: 50
+  },
+  {
+    id: 'p6-boss-3',
+    phase: 6,
+    lessonId: 43,
+    type: 'sql-select',
+    title: 'چالش ۳: محصولاتی که هرگز فروخته نشده‌اند 🔍',
+    prompt: 'نام (`name`) و برند (`brand`) محصولاتی را پیدا کن که هیچ رکوردی در جدول `order_items` ندارند.',
+    hint: 'از products LEFT JOIN order_items ON products.id = order_items.product_id WHERE order_items.id IS NULL استفاده کن.',
+    solution: 'SELECT p.name, p.brand FROM products p LEFT JOIN order_items oi ON p.id = oi.product_id WHERE oi.id IS NULL;',
+    orderMatters: false,
+    strictColumns: true,
+    requiredPattern: /left\s+(outer\s+)?join/i,
+    blocks: ['SELECT', 'p.name, p.brand', 'FROM', 'products p', 'LEFT JOIN', 'order_items oi', 'ON', 'p.id = oi.product_id', 'WHERE', 'oi.id IS NULL', ';'],
+    distractors: ['INNER JOIN', 'oi.id IS NOT NULL', 'orders'],
+    xp: 40
+  },
+  {
+    id: 'p6-boss-4',
+    phase: 6,
+    lessonId: 43,
+    type: 'sql-select',
+    title: 'چالش ۴: مشتریان وفادار (بیش از ۱ سفارش موفق) 💎',
+    prompt: "نام کامل (`full_name`) و تعداد سفارش (`order_count`) مشتریانی را پیدا کن که **بیش از ۱ سفارش** غیرلغوشده (`status != 'cancelled'`) داشته‌اند.",
+    hint: "JOIN + WHERE o.status != 'cancelled' + GROUP BY u.id + HAVING COUNT(o.id) > 1",
+    solution: "SELECT u.full_name, COUNT(o.id) AS order_count FROM users u JOIN orders o ON u.id = o.user_id WHERE o.status != 'cancelled' GROUP BY u.id, u.full_name HAVING COUNT(o.id) > 1;",
+    orderMatters: false,
+    strictColumns: true,
+    requiredPattern: /\bhaving\b/i,
+    blocks: ['SELECT', 'u.full_name, COUNT(o.id) AS order_count', 'FROM', 'users u', 'JOIN orders o ON u.id = o.user_id', "WHERE o.status != 'cancelled'", 'GROUP BY u.id, u.full_name', 'HAVING COUNT(o.id) > 1', ';'],
+    distractors: ['HAVING COUNT(o.id) >= 1', 'LEFT JOIN', 'LIMIT 1'],
+    xp: 45
+  },
+  {
+    id: 'p6-boss-5',
+    phase: 6,
+    lessonId: 43,
+    type: 'sql-select',
+    title: 'چالش ۵: محصولات گران‌تر از میانگین کل (Subquery) 🧠',
+    prompt: 'نام (`name`) و قیمت (`price`) محصولاتی را برگردان که قیمتشان از **میانگین قیمت کل محصولات** بیشتر است (مرتب‌شده از گران‌ترین).',
+    hint: 'در شرط WHERE از یک Subquery استفاده کن: WHERE price > (SELECT AVG(price) FROM products)',
+    solution: 'SELECT name, price FROM products WHERE price > (SELECT AVG(price) FROM products) ORDER BY price DESC;',
+    orderMatters: true,
+    strictColumns: true,
+    requiredPattern: /\(\s*select\s+avg\s*\(/i,
+    blocks: ['SELECT', 'name, price', 'FROM', 'products', 'WHERE', 'price >', '(SELECT AVG(price) FROM products)', 'ORDER BY', 'price DESC', ';'],
+    distractors: ['HAVING', '(SELECT MAX(price) FROM products)', 'ASC'],
+    xp: 45
+  },
+  {
+    id: 'p6-boss-6',
+    phase: 6,
+    lessonId: 43,
+    type: 'sql-select',
+    title: 'چالش ۶: پرفروش‌ترین کالاها بر اساس تعداد فروش 🔥',
+    prompt: "نام محصول (`name`) و مجموع تعداد فروش‌رفته (`units_sold` = `SUM(oi.quantity)`) را برای سفارش‌های غیرلغوشده محاسبه کن و فقط محصولاتی را نمایش بده که حداقل ۲ عدد از آن‌ها فروخته شده (مرتب نزولی).",
+    hint: "products JOIN order_items JOIN orders → WHERE o.status != 'cancelled' → GROUP BY p.id → HAVING SUM(oi.quantity) >= 2 → ORDER BY units_sold DESC",
+    solution: "SELECT p.name, SUM(oi.quantity) AS units_sold FROM products p JOIN order_items oi ON p.id = oi.product_id JOIN orders o ON oi.order_id = o.id WHERE o.status != 'cancelled' GROUP BY p.id, p.name HAVING SUM(oi.quantity) >= 2 ORDER BY units_sold DESC;",
+    orderMatters: false,
+    strictColumns: true,
+    blocks: ['SELECT', 'p.name, SUM(oi.quantity) AS units_sold', 'FROM', 'products p', 'JOIN order_items oi ON p.id = oi.product_id', 'JOIN orders o ON oi.order_id = o.id', "WHERE o.status != 'cancelled'", 'GROUP BY p.id, p.name', 'HAVING SUM(oi.quantity) >= 2', 'ORDER BY units_sold DESC', ';'],
+    distractors: ['COUNT(oi.quantity)', 'LEFT JOIN', 'LIMIT 1'],
+    xp: 50
+  }
+];
+
+export function getPhaseById(phaseId) {
+  return PHASES.find((p) => p.id === phaseId);
+}
+
+export function getLessonById(lessonId) {
+  return LESSONS.find((l) => l.id === lessonId);
+}
+
+export function getExerciseById(exerciseId) {
+  return EXERCISES.find((e) => e.id === exerciseId);
+}
+
+export function getExercisesForLesson(lessonId) {
+  return EXERCISES.filter((e) => e.lessonId === lessonId);
+}
+
+export function getExercisesForPhase(phaseId) {
+  return EXERCISES.filter((e) => e.phase === phaseId);
+}
+
+export function getNextUncompletedExercise(completedMap) {
+  return EXERCISES.find((e) => !completedMap[e.id]) || EXERCISES[0];
+}
+
+export function getSqlExercises() {
+  return EXERCISES.filter((e) => e.type === 'sql-select' || e.type === 'sql-mutate');
+}

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="SQL Master">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#064e3b"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- Crown -->
+  <path d="M168 176 L192 104 L256 148 L320 104 L344 176 Z" fill="url(#gold)" stroke="#fef3c7" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="192" cy="98" r="12" fill="#fde68a"/>
+  <circle cx="256" cy="88" r="14" fill="#fde68a"/>
+  <circle cx="320" cy="98" r="12" fill="#fde68a"/>
+  <!-- Database Cylinder -->
+  <ellipse cx="256" cy="224" rx="118" ry="36" fill="url(#mint)"/>
+  <path d="M138 224 L138 364 C138 384 191 400 256 400 C321 400 374 384 374 364 L374 224 C374 244 321 260 256 260 C191 260 138 244 138 224 Z" fill="#10b981" fill-opacity="0.22" stroke="#34d399" stroke-width="10"/>
+  <path d="M138 294 C138 314 191 330 256 330 C321 330 374 314 374 294" fill="none" stroke="#34d399" stroke-width="10"/>
+  <ellipse cx="256" cy="224" rx="118" ry="36" fill="none" stroke="#a7f3d0" stroke-width="8"/>
+  <!-- SQL text -->
+  <text x="256" y="462" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="800" font-size="54" fill="#f8fafc" letter-spacing="6">SQL</text>
+</svg>

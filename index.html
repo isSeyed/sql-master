@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1120" />
+    <meta name="description" content="وب‌اپلیکیشن موبایل‌محور برای تمرین روزانه و عملی SQL و MySQL در ۱ ماه — اجرا داخل مرورگر و کاملاً آفلاین" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="سلطان کوئری" />
+
+    <title>سلطان کوئری | تمرین عملی SQL و MySQL</title>
+
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+    <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+
+    <!-- Persian & Monospace Fonts (cached by Service Worker, graceful system fallback offline) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./styles/app.css" />
+  </head>
+  <body>
+    <!-- Top App Bar -->
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <button type="button" id="brand-home-btn" class="brand-btn" aria-label="صفحه اصلی سلطان کوئری">
+          <img src="./assets/icon.svg" alt="" width="34" height="34" class="brand-logo" />
+          <span class="brand-text">
+            <strong>سلطان کوئری</strong>
+            <small>SQL Master</small>
+          </span>
+        </button>
+
+        <div class="top-stats">
+          <span class="stat-pill is-streak" title="زنجیره تمرین روزانه">
+            <span aria-hidden="true">🔥</span>
+            <span id="header-streak">۰</span>
+          </span>
+          <span class="stat-pill is-xp" title="امتیاز کل (XP)">
+            <span aria-hidden="true">⚡</span>
+            <span id="header-xp">۰</span>
+          </span>
+          <button
+            type="button"
+            id="install-pwa-btn"
+            class="icon-btn is-install"
+            hidden
+            aria-label="نصب برنامه روی گوشی"
+            title="نصب روی صفحه اصلی گوشی"
+          >
+            📲
+          </button>
+          <button
+            type="button"
+            id="open-schema-btn"
+            class="icon-btn"
+            aria-label="ساختار دیتابیس"
+            title="ساختار جدول‌های دیتابیس"
+          >
+            🗄️
+          </button>
+          <button
+            type="button"
+            id="open-settings-btn"
+            class="icon-btn"
+            aria-label="تنظیمات"
+            title="تنظیمات و بکاپ"
+          >
+            ⚙️
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Viewport -->
+    <main id="app-main" class="app-main">
+      <div id="boot-loader" class="boot-loader" role="status" aria-live="polite">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>در حال راه‌اندازی موتور SQL داخل مرورگر...</p>
+      </div>
+    </main>
+
+    <!-- Bottom Mobile Navigation -->
+    <nav class="bottom-nav" aria-label="منوی اصلی">
+      <div class="bottom-nav-inner">
+        <button type="button" class="bottom-nav-btn is-active" data-tab="home" aria-current="page">
+          <span class="nav-icon" aria-hidden="true">🏠</span>
+          <span class="nav-label">خانه</span>
+        </button>
+        <button type="button" class="bottom-nav-btn" data-tab="lessons" aria-current="false">
+          <span class="nav-icon" aria-hidden="true">📚</span>
+          <span class="nav-label">سرفصل</span>
+        </button>
+        <button type="button" class="bottom-nav-btn" data-tab="practice" aria-current="false">
+          <span class="nav-icon" aria-hidden="true">⚔️</span>
+          <span class="nav-label">تمرین</span>
+        </button>
+        <button type="button" class="bottom-nav-btn" data-tab="playground" aria-current="false">
+          <span class="nav-icon" aria-hidden="true">🧪</span>
+          <span class="nav-label">آزمایشگاه</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Native Modal Dialog: Database Schema Explorer -->
+    <dialog id="schema-dialog" class="app-dialog" closedby="any" aria-labelledby="schema-dialog-title">
+      <div class="dialog-sheet">
+        <div class="dialog-header">
+          <h2 id="schema-dialog-title" class="dialog-title">🗄️ ساختار دیتابیس فروشگاه</h2>
+          <button type="button" class="icon-btn" data-close-dialog aria-label="بستن">✕</button>
+        </div>
+        <div class="dialog-body"></div>
+      </div>
+    </dialog>
+
+    <!-- Native Modal Dialog: Settings & Backup -->
+    <dialog id="settings-dialog" class="app-dialog" closedby="any" aria-labelledby="settings-dialog-title">
+      <div class="dialog-sheet">
+        <div class="dialog-header">
+          <h2 id="settings-dialog-title" class="dialog-title">⚙️ تنظیمات و پشتیبان‌گیری</h2>
+          <button type="button" class="icon-btn" data-close-dialog aria-label="بستن">✕</button>
+        </div>
+        <div class="dialog-body"></div>
+      </div>
+    </dialog>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <!-- Local SQLite WASM Loader (100% offline-capable) -->
+    <script src="./vendor/sql-wasm.js"></script>
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>
