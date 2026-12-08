@@ -1,15 +1,15 @@
 {
-  "name": "SQL Master — سلطان کوئری",
-  "short_name": "سلطان کوئری",
-  "description": "وب‌اپلیکیشن موبایل‌محور برای تمرین روزانه و عملی SQL و MySQL در ۱ ماه",
+  "name": "تمرین SQL — جلسات ۱ تا ۸",
+  "short_name": "تمرین SQL",
+  "description": "۵۰ تمرین عملی و متمرکز برای جلسات ۱ تا ۸ دوره MySQL",
   "lang": "fa",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0b1120",
-  "theme_color": "#0b1120",
+  "background_color": "#090d16",
+  "theme_color": "#090d16",
   "icons": [
     {
       "src": "./assets/icon.svg",

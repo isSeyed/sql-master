@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "python3 -m http.server 8080",
-    "test": "node scripts/test-curriculum.mjs"
+    "test": "node scripts/test-drills.mjs"
   },
   "keywords": [
     "sql",

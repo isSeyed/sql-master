@@ -6,14 +6,14 @@
 ---
 
 ## فاز ۱: پایه‌ها و ساخت ساختار دیتابیس (جلسات ۱ تا ۸)
-- [ ] ۱. [جلسه معرفی - Sql Vs NoSql](https://sabzlearn.ir/course/node-ex/lesson/3673/)
-- [ ] ۲. [Mysql Vs MongoDB](https://sabzlearn.ir/course/node-ex/lesson/3674/)
-- [ ] ۳. [نصب و راه اندازی Mysql](https://sabzlearn.ir/course/node-ex/lesson/3675/)
-- [ ] ۴. [کوئری های ایجاد DB و Table](https://sabzlearn.ir/course/node-ex/lesson/3676/)
-- [ ] ۵. [کوئری های حذف DB و Table](https://sabzlearn.ir/course/node-ex/lesson/3677/)
-- [ ] ۶. [آشنایی با Charset و Collate](https://sabzlearn.ir/course/node-ex/lesson/3678/)
-- [ ] ۷. [آشنایی با DataType های Mysql](https://sabzlearn.ir/course/node-ex/lesson/3679/)
-- [ ] ۸. [کوئری Alter Table](https://sabzlearn.ir/course/node-ex/lesson/3680/)
+- [x] ۱. [جلسه معرفی - Sql Vs NoSql](https://sabzlearn.ir/course/node-ex/lesson/3673/)
+- [x] ۲. [Mysql Vs MongoDB](https://sabzlearn.ir/course/node-ex/lesson/3674/)
+- [x] ۳. [نصب و راه اندازی Mysql](https://sabzlearn.ir/course/node-ex/lesson/3675/)
+- [x] ۴. [کوئری های ایجاد DB و Table](https://sabzlearn.ir/course/node-ex/lesson/3676/)
+- [x] ۵. [کوئری های حذف DB و Table](https://sabzlearn.ir/course/node-ex/lesson/3677/)
+- [x] ۶. [آشنایی با Charset و Collate](https://sabzlearn.ir/course/node-ex/lesson/3678/)
+- [x] ۷. [آشنایی با DataType های Mysql](https://sabzlearn.ir/course/node-ex/lesson/3679/)
+- [x] ۸. [کوئری Alter Table](https://sabzlearn.ir/course/node-ex/lesson/3680/)
 
 ## فاز ۲: عملیات CRUD، جستجو و صفحه‌بندی (جلسات ۹ تا ۱۹)
 - [ ] ۹. [ذخیره سازی دیتا با کوئری Insert](https://sabzlearn.ir/course/node-ex/lesson/3681/)

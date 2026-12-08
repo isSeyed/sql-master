@@ -1,8 +1,8 @@
-// SQL Master — Offline-First Service Worker (GitHub Pages Subpath Safe)
+// SQL Master — Minimal Service Worker v2 (Lessons 1–8 Focused)
 
-const CACHE_NAME = 'sql-master-v1.0.0';
+const CACHE_NAME = 'sql-master-v2.0.0';
 
-const APP_SHELL = [
+const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
@@ -12,26 +12,14 @@ const APP_SHELL = [
   './assets/icon-512.png',
   './vendor/sql-wasm.js',
   './vendor/sql-wasm.wasm',
-  './js/main.js',
-  './js/db.js',
-  './js/store.js',
-  './js/curriculum.js',
-  './js/ui/helpers.js',
-  './js/ui/sqlToolbar.js',
-  './js/ui/schemaModal.js',
-  './js/ui/settingsModal.js',
-  './js/ui/home.js',
-  './js/ui/lessons.js',
-  './js/ui/practice.js',
-  './js/ui/playground.js'
+  './js/app.js',
+  './js/drills.js',
+  './js/engine.js'
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches
-      .open(CACHE_NAME)
-      .then((cache) => cache.addAll(APP_SHELL))
-      .then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting())
   );
 });
 
@@ -39,11 +27,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) =>
-        Promise.all(
-          keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
-        )
-      )
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -51,40 +35,36 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
-
   const url = new URL(request.url);
 
-  // Cache-first for same-origin app assets & WASM
   if (url.origin === self.location.origin) {
     event.respondWith(
-      caches.match(request).then((cached) => {
-        if (cached) return cached;
-        return fetch(request).then((resp) => {
+      fetch(request)
+        .then((resp) => {
           if (resp && resp.status === 200) {
             const clone = resp.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+            caches.open(CACHE_NAME).then((c) => c.put(request, clone));
           }
           return resp;
-        });
-      })
+        })
+        .catch(() => caches.match(request))
     );
     return;
   }
 
-  // Stale-while-revalidate for Google Fonts so Persian typography works offline after 1st load
   if (url.hostname.includes('fonts.googleapis.com') || url.hostname.includes('fonts.gstatic.com')) {
     event.respondWith(
       caches.match(request).then((cached) => {
-        const networkFetch = fetch(request)
+        const net = fetch(request)
           .then((resp) => {
             if (resp && resp.status === 200) {
               const clone = resp.clone();
-              caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+              caches.open(CACHE_NAME).then((c) => c.put(request, clone));
             }
             return resp;
           })
           .catch(() => cached);
-        return cached || networkFetch;
+        return cached || net;
       })
     );
   }
