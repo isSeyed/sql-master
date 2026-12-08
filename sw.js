@@ -1,6 +1,6 @@
-// SQL Master — Minimal Service Worker v2 (Lessons 1–8 Focused)
+// SQL Master — Offline Service Worker v3 (Zero-Jump Pure SQL Drills)
 
-const CACHE_NAME = 'sql-master-v2.0.0';
+const CACHE_NAME = 'sql-master-v3.0.0';
 
 const ASSETS = [
   './',

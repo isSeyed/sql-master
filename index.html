@@ -3,13 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#090d16" />
-    <meta name="description" content="۵۰ تمرین عملی و متمرکز برای جلسات ۱ تا ۸ دوره MySQL — اجرا مستقیم در مرورگر گوشی" />
+    <meta name="theme-color" content="#070b14" />
+    <meta name="description" content="۵۰ تمرین عملی کوئری‌نویسی SQL و MySQL (جلسات ۱ تا ۸) — حالت بلوکی انیمیشنی و تایپ واقعی روی گوشی" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="تمرین SQL ۱-۸" />
+    <meta name="apple-mobile-web-app-title" content="کوئری SQL" />
 
-    <title>تمرین SQL | جلسات ۱ تا ۸ (۵۰ تمرین)</title>
+    <title>تمرین کوئری SQL | ۵۰ کوئری جلسات ۱ تا ۸</title>
 
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
@@ -18,46 +18,71 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
 
     <link rel="stylesheet" href="./styles/app.css" />
   </head>
   <body>
+    <div class="ambient-glow" aria-hidden="true"></div>
+
+    <!-- Top Header -->
     <header class="topbar">
       <div class="topbar-inner">
-        <div class="brand">
-          <span class="brand-dot" aria-hidden="true"></span>
-          <div class="brand-titles">
-            <strong>تمرین SQL • جلسات ۱ تا ۸</strong>
-            <small id="progress-label">۰ از ۵۰ حل‌شده</small>
-          </div>
-        </div>
+        <button type="button" id="grid-btn" class="progress-trigger" aria-label="باز کردن لیست ۵۰ تمرین">
+          <span class="progress-ring" aria-hidden="true">
+            <svg viewBox="0 0 36 36" width="32" height="32">
+              <circle class="ring-track" cx="18" cy="18" r="15"></circle>
+              <circle id="ring-fill" class="ring-fill" cx="18" cy="18" r="15" stroke-dasharray="94.25" stroke-dashoffset="94.25"></circle>
+            </svg>
+          </span>
+          <span class="brand-meta">
+            <strong>کوئری‌های جلسات ۱ تا ۸</strong>
+            <small id="progress-label">۰ از ۵۰ حل‌شده ▾</small>
+          </span>
+        </button>
+
         <div class="topbar-actions">
-          <button type="button" id="theme-btn" class="icon-btn" aria-label="تغییر تم" title="تغییر تم تاریک/روشن">☀️</button>
+          <button type="button" id="theme-btn" class="icon-btn" aria-label="تغییر تم" title="تغییر تم">☀️</button>
           <button type="button" id="reset-btn" class="icon-btn" aria-label="ریست پیشرفت" title="ریست پیشرفت">↺</button>
         </div>
       </div>
-      <div class="top-progress-track" aria-hidden="true">
-        <div id="top-progress-fill" class="top-progress-fill" style="width: 0%"></div>
-      </div>
     </header>
 
-    <main id="app" class="container">
-      <div id="loader" class="loader" role="status">
-        <div class="spinner" aria-hidden="true"></div>
-        <p>در حال آماده‌سازی ۵۰ تمرین SQL...</p>
-      </div>
+    <!-- Main Focused Arena -->
+    <main class="container">
+      <!-- Topic Filter Pills (mounted once, updated in-place) -->
+      <nav id="topic-bar" class="topic-bar" role="tablist" aria-label="فیلتر سرفصل"></nav>
+
+      <!-- Drill Stage (never nuked on block taps!) -->
+      <section id="stage" class="stage">
+        <div class="loader" role="status">
+          <div class="spinner" aria-hidden="true"></div>
+          <p>در حال آماده‌سازی موتور SQL...</p>
+        </div>
+      </section>
     </main>
 
-    <footer class="footer-nav" aria-label="جابجایی بین تمرین‌ها">
+    <!-- Bottom Stepper -->
+    <footer class="footer-nav" aria-label="جابجایی تمرین">
       <div class="footer-nav-inner">
-        <button type="button" id="prev-btn" class="nav-step-btn">→ قبلی</button>
-        <span id="step-indicator" class="step-indicator">۱ / ۵۰</span>
-        <button type="button" id="next-btn" class="nav-step-btn is-next">بعدی ←</button>
+        <button type="button" id="prev-btn" class="step-btn">→ قبلی</button>
+        <button type="button" id="step-indicator" class="step-pill" aria-label="لیست تمرین‌ها">۱ / ۵۰</button>
+        <button type="button" id="next-btn" class="step-btn is-primary">بعدی ←</button>
       </div>
     </footer>
+
+    <!-- Clean 50-Drill Picker Sheet -->
+    <dialog id="grid-dialog" class="sheet-dialog" closedby="any" aria-labelledby="grid-dialog-title">
+      <div class="sheet-panel">
+        <div class="sheet-header">
+          <h2 id="grid-dialog-title">انتخاب سریع تمرین (۵۰ کوئری)</h2>
+          <button type="button" class="icon-btn" id="close-grid-btn" aria-label="بستن">✕</button>
+        </div>
+        <div id="grid-body" class="sheet-body"></div>
+      </div>
+    </dialog>
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
